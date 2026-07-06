@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+streamlit
+plotly
+joblib
+matplotlib
+shap
+lime
+nltk
+spacy
+xgboost
+imbalanced-learn
+pytest
+python-dotenv
