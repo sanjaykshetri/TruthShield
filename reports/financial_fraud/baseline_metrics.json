@@ -1,4 +1,7 @@
 {
-  "precision_recall_auc": 0.3333,
-  "roc_auc": 0.998
+  "precision_recall_auc": 0.851,
+  "roc_auc": 0.9716,
+  "positive_rate": 0.1,
+  "positive_samples": 100,
+  "test_samples": 1000
 }

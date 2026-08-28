@@ -54,6 +54,7 @@ def test_train_and_persist_outputs(tmp_path: Path) -> None:
     loaded_metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
     assert loaded_metadata["engine_name"] == "financial_fraud"
     assert "classification_report" not in loaded_metadata
+    assert loaded_metadata["metrics"]["positive_samples"] > 0
 
 
 def test_build_training_frame_adds_is_fraud_column() -> None:

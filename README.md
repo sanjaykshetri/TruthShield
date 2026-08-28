@@ -65,6 +65,12 @@ python tasks.py docker-build
 python tasks.py docker-run
 ```
 
+The supported runtime is Python 3.12. The baseline report is generated from a
+synthetic, highly imbalanced sample, so PR-AUC and class-level recall should be
+treated as development diagnostics rather than production performance claims.
+Run the training command again whenever the model artifact or metrics need to
+be regenerated.
+
 The packaged release notes and final technical report are available in:
 
 - [docs/release_notes_v1.0.0.md](docs/release_notes_v1.0.0.md)

@@ -3,9 +3,14 @@
 ## Repository and Validation
 
 - Confirm the TrustShield folder is its own git repository.
-- Run lint checks successfully.
-- Run the full test suite successfully.
+- Run `python tasks.py lint` successfully.
+- Run `python tasks.py test` successfully.
 - Verify the Docker image builds locally.
+
+Current validation: lint passes and the full suite passes with 24 tests. The
+synthetic baseline now has 100 positive examples in its 1,000-row test split
+and reports PR-AUC 0.851 and ROC-AUC 0.9716. Production claims still require
+validation on representative data.
 
 ## Model and App Assets
 

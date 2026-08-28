@@ -34,9 +34,16 @@ TrustShield is an AI platform for trust and risk analytics that brings together 
 
 ## Validation Summary
 
-- Lint checks pass.
-- Unit tests cover the shared contract, fraud pipeline, dashboard assembly, inference, and monitoring.
+- Ruff lint checks pass.
+- The full test suite passes with 24 tests covering the shared contract, fraud pipeline, dashboard assembly, inference, and monitoring.
 - The fraud engine can run in fallback mode when artifacts are absent.
+
+The regenerated synthetic baseline reports ROC-AUC `0.9716` and PR-AUC `0.851`
+on a 1,000-row test split with 100 positive examples. The synthetic label
+fallback now enforces that minimum support so evaluation is interpretable.
+These results are still development diagnostics; production readiness requires
+evaluation on a representative real dataset and threshold calibration against
+business costs.
 
 ## Portfolio Value
 

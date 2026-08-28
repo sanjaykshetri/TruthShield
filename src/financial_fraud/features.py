@@ -1,5 +1,7 @@
 """Feature preparation for the financial fraud baseline model."""
 
+from math import ceil
+
 import pandas as pd
 
 from src.common.config import DEFAULT_CONFIG
@@ -21,15 +23,16 @@ def build_training_frame(df: pd.DataFrame) -> pd.DataFrame:
     output = df.copy()
     output["is_fraud"] = (output["risk_score"] >= DEFAULT_CONFIG.risk_high_threshold).astype(int)
 
-    # Ensure both classes have enough support for stratified train/test splits.
+    # Keep the synthetic baseline evaluable; real datasets should provide labels.
     positive_count = int(output["is_fraud"].sum())
     negative_count = int((output["is_fraud"] == 0).sum())
-    if positive_count < 2 or negative_count < 2:
-        n_rows = len(output)
+    n_rows = len(output)
+    minimum_positive_count = max(10, ceil(n_rows * 0.1))
+    if positive_count < minimum_positive_count or negative_count < 2:
         if n_rows < 4:
             raise ValueError("At least 4 rows are required to build a trainable labeled frame")
 
-        n_positive = max(2, int(round(n_rows * 0.1)))
+        n_positive = max(10, ceil(n_rows * 0.1))
         n_positive = min(n_positive, n_rows - 2)
 
         output["is_fraud"] = 0

@@ -12,4 +12,5 @@ spacy
 xgboost
 imbalanced-learn
 pytest
+ruff
 python-dotenv

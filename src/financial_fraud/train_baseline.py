@@ -55,6 +55,9 @@ def train_baseline_model(
     metrics = {
         "precision_recall_auc": round(average_precision_score(y_test, probs), 4),
         "roc_auc": round(roc_auc_score(y_test, probs), 4),
+        "positive_rate": round(float(y_test.mean()), 4),
+        "positive_samples": int(y_test.sum()),
+        "test_samples": int(len(y_test)),
     }
     report_text = classification_report(y_test, preds, zero_division=0)
 
