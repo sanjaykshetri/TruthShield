@@ -142,6 +142,8 @@ trustshield/
 - Fake reviews: YelpChi, Amazon review spam datasets, or synthetic labeled review examples.
 - Misinformation: FakeNewsNet or existing Tentacles of Misinformation dataset.
 
+Acquisition instructions and a reproducible downloader are available in [docs/dataset_acquisition.md](docs/dataset_acquisition.md).
+
 ## Positioning Statement
 
 > TrustShield is an explainable AI platform for detecting risk across financial transactions, online reviews, and digital information ecosystems.
